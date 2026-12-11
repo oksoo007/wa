@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <!--
-  웨더얼럿 센터 껍데기 페이지 v1.0 (2026-12-11)
+  웨더얼럿 센터 껍데기 페이지 v1.1 (2026-12-11)
+   v1.1 앱으로 설치하면 상태바(시간·와이파이)까지 숨긴 전체 화면(manifest fullscreen). 카메라 구멍·아래 제스처 막대 자리는
+        센터와 같은 바탕색으로 비워 둠 (액자 안의 센터는 그 자리를 스스로 모르므로 껍데기가 비움)
+        아이콘: 오케이SOO의 웨더얼럿 아이콘(물방울 속 그래프). 홈 화면용(maskable)은 짙은 바탕으로 채우고 80%로 줄여 잘리지 않게
    wa.koh.co.kr (깃허브 페이지)에서 센터(구글 앱스 스크립트 웹앱)를 화면 가득 담아 보여 줌.
-   - 폰에서 '홈 화면에 추가' → 주소표시줄 없이 앱처럼 열림 (manifest.webmanifest)
+   - 폰에서 앱으로 설치 → 주소표시줄·상태바 없이 앱처럼 열림 (manifest.webmanifest)
    - 바탕색을 센터와 같게 먼저 칠해, 센터가 뜨기 전에도 틀이 먼저 보임
    - 아래 EXEC_URL 에 센터 주소(…/exec)를 넣어야 동작 (비워 둔 채로 줌)
    - 센터 쪽은 화면용 스크립트 v2.77 이상이어야 이 페이지 안에서 열림
@@ -19,7 +22,11 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   html, body { margin: 0; height: 100%; background: #14171C; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; background: #14171C; }
+  /* v1.1 위(카메라 구멍·상태바 자리)와 아래(제스처 막대 자리)는 비워 두고 그 사이를 센터로 채움 */
+  iframe { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px);
+           width: 100%; border: 0; background: #14171C;
+           height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));   /* 액자는 위·아래만으론 안 늘어나 높이를 직접 */
+           height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
   #msg { display: none; position: fixed; inset: 0; margin: auto; height: fit-content; max-width: 320px; padding: 20px;
          color: #C9D1DB; font: 15px/1.6 system-ui, sans-serif; text-align: center; }
   #msg a { color: #8DB3F2; }
@@ -29,7 +36,7 @@
 <iframe id="center" title="웨더얼럿 센터" allow="clipboard-write"></iframe>
 <p id="msg">센터 주소(EXEC_URL)가 비어 있습니다.<br>index.html 의 EXEC_URL 에 센터 주소를 넣어 주세요.</p>
 <script>
-  const EXEC_URL = 'https://script.google.com/macros/s/AKfycbya8VK0fIThXiPx1T_jF882d1t8ilOZEM6k1jBI-VdIXGCYw6zrELdiTutacf5BpL1rFA/exec';   // 센터 주소: https://script.google.com/macros/s/…/exec
+  const EXEC_URL = 'https://script.google.com/macros/s/AKfycbyZf8uU7C15j4NF5kZTjHGZCXviqpI2gH5AM-teHEofiHECO0_6J_1PxxagOeUSzA-K/exec';   // 센터 주소: https://script.google.com/macros/s/…/exec
 
   if (EXEC_URL) document.getElementById('center').src = EXEC_URL;
   else document.getElementById('msg').style.display = 'block';
