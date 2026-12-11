@@ -1,7 +1,7 @@
 {
   "name": "웨더얼럿 센터",
   "short_name": "웨더얼럿",
-  "description": "웨더얼럿 센터 껍데기 v1.2 (2026-12-11)",
+  "description": "웨더얼럿 센터 껍데기 v1.3 (2026-12-11)",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
