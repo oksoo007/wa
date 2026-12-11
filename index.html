@@ -35,8 +35,7 @@
 <iframe id="center" title="웨더얼럿 센터" allow="clipboard-write"></iframe>
 <p id="msg">센터 주소(EXEC_URL)가 비어 있습니다.<br>index.html 의 EXEC_URL 에 센터 주소를 넣어 주세요.</p>
 <script>
-  const EXEC_URL = 'https://script.google.com/macros/s/AKfycbya8VK0fIThXiPx1T_jF882d1t8ilOZEM6k1jBI-VdIXGCYw6zrELdiTutacf5BpL1rFA/exec
-';   // 센터 주소: https://script.google.com/macros/s/…/exec
+  const EXEC_URL = 'https://script.google.com/macros/s/AKfycbya8VK0fIThXiPx1T_jF882d1t8ilOZEM6k1jBI-VdIXGCYw6zrELdiTutacf5BpL1rFA/exec';   // 센터 주소: https://script.google.com/macros/s/…/exec
 
   if (EXEC_URL) document.getElementById('center').src = EXEC_URL;
   else document.getElementById('msg').style.display = 'block';
